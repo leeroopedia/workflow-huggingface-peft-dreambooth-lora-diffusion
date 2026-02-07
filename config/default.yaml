@@ -1,0 +1,67 @@
+# DreamBooth LoRA Diffusion - Default Configuration
+# See README.md for parameter descriptions.
+
+# --- Model ---
+pretrained_model_name_or_path: "CompVis/stable-diffusion-v1-4"
+revision: null
+
+# --- Data ---
+instance_data_dir: "data/instance_images"
+instance_prompt: "a photo of sks dog"
+class_data_dir: "data/class_images"
+class_prompt: "a photo of a dog"
+resolution: 512
+center_crop: false
+
+# --- Adapter ---
+adapter_type: "lora"  # lora, loha, or lokr
+
+# LoRA / shared adapter parameters
+adapter_r: 8
+adapter_alpha: 32
+adapter_dropout: 0.0
+adapter_bias: "none"
+
+# UNet target modules
+unet_target_modules:
+  - "to_q"
+  - "to_v"
+  - "query"
+  - "value"
+
+# Text encoder
+train_text_encoder: false
+text_encoder_target_modules:
+  - "q_proj"
+  - "v_proj"
+text_encoder_r: 8
+text_encoder_alpha: 32
+text_encoder_dropout: 0.0
+
+# --- Prior Preservation ---
+with_prior_preservation: true
+prior_loss_weight: 1.0
+num_class_images: 100
+sample_batch_size: 4
+
+# --- Training ---
+train_batch_size: 1
+max_train_steps: 400
+learning_rate: 5e-4
+lr_scheduler: "constant"
+lr_warmup_steps: 0
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+mixed_precision: "fp16"
+seed: 42
+max_grad_norm: 1.0
+
+# --- Output ---
+output_dir: "output"
+logging_dir: "logs"
+checkpointing_steps: 200
+
+# --- Validation ---
+validation_prompt: null
+num_validation_images: 4
+validation_steps: 100
